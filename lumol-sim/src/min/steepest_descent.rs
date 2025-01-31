@@ -18,8 +18,8 @@ pub struct SteepestDescent {
 
 impl SteepestDescent {
     /// Create a new `SteepestDescent` minimizer
-    pub fn new() -> SteepestDescent {
-        SteepestDescent {
+    pub fn new() -> Self {
+        Self {
             gamma: units::from(0.1, "fs^2/u").expect("bad unit"),
         }
     }
@@ -60,7 +60,7 @@ impl Minimizer for SteepestDescent {
         }
 
         return Tolerance {
-            energy: energy,
+            energy,
             force2: forces.iter().map(|&f| f.norm2()).fold(f64::NAN, f64::max),
         };
     }
